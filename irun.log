@@ -1,0 +1,50 @@
+irun(64): 15.20-s086: (c) Copyright 1995-2020 Cadence Design Systems, Inc.
+TOOL:	irun(64)	15.20-s086: Started on Dec 08, 2025 at 15:09:34 IST
+irun
+	fa.v
+	tb_fa.v
+	-access +rwc
+	-gui
+file: fa.v
+	module worklib.fa:v
+		errors: 0, warnings: 0
+file: tb_fa.v
+	module worklib.tb_fa:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_fa
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.fa:v <0x0577407c>
+			streams:   0, words:     0
+		worklib.tb_fa:v <0x7ce7f771>
+			streams:   4, words:  2824
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		             Instances  Unique
+		Modules:             2       2
+		Registers:           3       3
+		Scalar wires:        5       -
+		Initial blocks:      1       1
+		Cont. assignments:   0       2
+		Pseudo assignments:  3       3
+	Writing initial simulation snapshot: worklib.tb_fa:v
+
+-------------------------------------
+Relinquished control to SimVision...
+ncsim> 
+ncsim> source /home/install/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> database -open waves -into waves.shm -default
+Created default SHM database waves
+ncsim> probe -create -shm tb_fa.a tb_fa.b tb_fa.c tb_fa.cy tb_fa.s
+Created probe 1
+ncsim> run
+Simulation stopped via $stop(1) at time 40 NS + 0
+ncsim> ^C
+ncsim> exit
+...Regained control from SimVision
+-------------------------------------
+TOOL:	irun(64)	15.20-s086: Exiting on Dec 08, 2025 at 15:10:08 IST  (total: 00:00:34)
